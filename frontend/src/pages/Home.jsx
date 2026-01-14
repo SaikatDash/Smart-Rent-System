@@ -2,28 +2,28 @@ import React, { useState, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ChevronLeft, ChevronRight, Search, MapPin, Clock, X } from "lucide-react";
 
+import SearchBar from "../components/SearchBar";
+import { searchProperties } from "../services/propertyService";
+
 const Home = () => {
-  // State for search query input value
   const [searchQuery, setSearchQuery] = useState("");
-  // State to track if search dropdown is open/focused
   const [isSearchFocused, setIsSearchFocused] = useState(false);
-  // State for recent searches stored in localStorage
+
   const [recentSearches, setRecentSearches] = useState(() => {
     const saved = localStorage.getItem("recentSearches");
     return saved ? JSON.parse(saved) : [];
   });
 
-   // State for hero slideshow current image index
   const [currentIndex, setCurrentIndex] = useState(0);
-  // State to prevent multiple transitions at once
+
   const [isTransitioning, setIsTransitioning] = useState(false);
-  
-  // Reference to search container for detecting outside clicks
+
   const searchRef = useRef(null);
   const navigate = useNavigate();
 
-  // Popular location suggestions for search dropdown
+
   const suggestions = [
+    "India",
     "New York",
     "Los Angeles",
     "Miami",
@@ -33,7 +33,7 @@ const Home = () => {
   
 
 
-   useEffect(() => {
+  useEffect(() => {
   const interval = setInterval(() => {
     setIsTransitioning(true);
     setCurrentIndex(prev => (prev + 1) % heroImages.length);
